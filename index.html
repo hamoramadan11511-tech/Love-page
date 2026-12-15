@@ -1,3 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#220f2d" />
+  <title>إلى حبيبتي — رسالة حب</title>
+  <style>
+    :root {
+      --bg: #160b1f;
+      --bg-2: #27102c;
+      --card: rgba(255,255,255,.095);
+      --card-strong: rgba(255,255,255,.14);
+      --line: rgba(255,255,255,.17);
+      --text: #fff5fb;
+      --muted: #d8b9cf;
+      --pink: #ff7daa;
+      --rose: #ffb4ca;
+      --gold: #ffd18a;
+      --shadow: 0 25px 80px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 9% 15%, rgba(255,97,154,.18), transparent 28rem),
+        radial-gradient(circle at 90% 15%, rgba(160,91,255,.17), transparent 24rem),
+        linear-gradient(145deg, var(--bg), var(--bg-2) 55%, #391333);
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .2;
+      pointer-events: none;
+      z-index: -1;
+    }
+    body::before { background: #ff4384; top: 30%; left: -180px; }
+    body::after { background: #8f45ff; bottom: -140px; right: -120px; }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1100px, calc(100% - 36px)); margin: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(22,11,31,.72);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; }
+    .brand-heart { color: var(--pink); font-size: 1.45rem; filter: drop-shadow(0 0 12px rgba(255,125,170,.65)); }
+    .nav-actions { display: flex; gap: 9px; align-items: center; }
+    .icon-btn, .small-btn {
+      border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.07);
+      border-radius: 999px; padding: 9px 14px; transition: .2s ease; 
+    }
+    .icon-btn:hover, .small-btn:hover { background: rgba(255,255,255,.15); transform: translateY(-1px); }
+    .icon-btn { width: 41px; height: 41px; padding: 0; }
+
+    .hero { min-height: 650px; display: grid; place-items: center; text-align: center; padding: 90px 0 76px; position: relative; }
+    .hero-content { max-width: 810px; }
+    .eyebrow { color: var(--gold); letter-spacing: .08em; font-size: .86rem; font-weight: 700; }
+    h1 { margin: 14px 0 14px; font-size: clamp(2.5rem, 6vw, 5.6rem); line-height: 1.08; letter-spacing: -.04em; }
+    .script { font-family: 'Playfair Display', Georgia, serif; color: var(--rose); font-style: italic; }
+    .hero p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.24rem); line-height: 2; }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 30px; }
+    .primary, .secondary {
+      border: 0; border-radius: 999px; padding: 13px 23px; font-weight: 800; transition: .22s ease;
+    }
+    .primary { color: #3a1228; background: linear-gradient(135deg, #ffd2df, #ff7daa); box-shadow: 0 12px 28px rgba(255,100,155,.22); }
+    .secondary { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.08); }
+    .primary:hover, .secondary:hover { transform: translateY(-3px); box-shadow: 0 15px 32px rgba(0,0,0,.22); }
+
+    .heart-orbit { height: 112px; margin: 36px auto 0; position: relative; width: min(470px, 90vw); }
+    .heart-orbit::before, .heart-orbit::after { content: '♥'; position: absolute; color: rgba(255,154,190,.35); animation: float 4s ease-in-out infinite; }
+    .heart-orbit::before { font-size: 1.3rem; left: 13%; top: 13%; }
+    .heart-orbit::after { font-size: 1rem; right: 12%; top: 45%; animation-delay: -1.4s; }
+    .big-heart { font-size: 5rem; color: var(--pink); animation: pulse 1.7s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(255,78,143,.6)); }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-16px) rotate(8deg); } }
+
+    .section { padding: 40px 0 85px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.25rem); }
+    .section-heading p { color: var(--muted); margin: 5px 0 0; }
+    .section-kicker { color: var(--gold); font-size: .8rem; font-weight: 700; margin: 0 0 4px; }
+
+    .glass { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+    .music-card { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 22px; padding: 20px; border-radius: 27px; }
+    .album {
+      width: 150px; aspect-ratio: 1; border-radius: 20px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 72% 22%, #ffd6e4 0 4%, transparent 5%), linear-gradient(145deg, #5e163d, #ef6e9d 55%, #f7baa6);
+    }
+    .album::after { content: '♥'; position: absolute; font-size: 5rem; color: rgba(255,255,255,.83); transform: rotate(-7deg); text-shadow: 0 6px 24px rgba(78,11,42,.25); }
+    .album small { z-index: 1; align-self: end; padding: 8px; color: rgba(255,255,255,.75); font-size: .68rem; }
+    .music-meta h3 { margin: 0 0 5px; font-size: 1.25rem; }
+    .music-meta p { margin: 0 0 16px; color: var(--muted); }
+    audio { width: min(100%, 440px); height: 38px; accent-color: var(--pink); }
+    .music-actions { display: flex; flex-direction: column; gap: 9px; align-items: stretch; min-width: 132px; }
+    .file-label { text-align: center; border: 1px dashed rgba(255,255,255,.34); border-radius: 13px; padding: 10px 12px; color: var(--rose); font-size: .84rem; cursor: pointer; }
+    .file-label:hover { background: rgba(255,255,255,.09); }
+    .file-label input, .hidden { display: none; }
+    .file-name { display: block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .72rem; color: var(--muted); text-align: center; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .photo-card { min-height: 280px; border-radius: 21px; overflow: hidden; position: relative; background: #3a1839; border: 1px solid var(--line); }
+    .photo-card img { width: 100%; height: 100%; min-height: 280px; display: block; object-fit: cover; transition: transform .45s ease; }
+    .photo-card:hover img { transform: scale(1.06); }
+    .photo-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(18,5,22,.83)); pointer-events: none; }
+    .photo-caption { position: absolute; z-index: 1; bottom: 15px; right: 16px; left: 16px; font-weight: 700; }
+    .photo-caption small { display: block; margin-top: 2px; color: #f4cadc; font-weight: 400; }
+    .empty-gallery { grid-column: 1 / -1; min-height: 230px; display: grid; place-items: center; text-align: center; padding: 25px; border: 1px dashed rgba(255,255,255,.26); border-radius: 21px; color: var(--muted); }
+    .empty-gallery .empty-icon { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+
+    .love-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: stretch; }
+    .letter, .settings { border-radius: 24px; padding: 28px; }
+    .letter { background: linear-gradient(140deg, rgba(255,174,202,.17), rgba(255,255,255,.06)); position: relative; overflow: hidden; }
+    .letter::before { content: '“'; position: absolute; font: 10rem Georgia; line-height: 1; color: rgba(255,194,215,.1); top: -20px; left: 10px; }
+    .letter h2 { position: relative; margin: 0 0 17px; font-size: 1.8rem; }
+    .letter p { position: relative; color: #f6dfe9; line-height: 2.05; margin: 0 0 14px; font-size: 1.05rem; }
+    .signature { position: relative; color: var(--gold) !important; font-weight: 700; margin-top: 24px !important; }
+    .settings h3 { margin: 0 0 15px; }
+    .field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .field label { color: var(--muted); font-size: .82rem; }
+    .field input { color: var(--text); outline: none; border: 1px solid rgba(255,255,255,.17); border-radius: 12px; padding: 10px 12px; background: rgba(0,0,0,.16); }
+    .field input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,125,170,.12); }
+    .settings-note { color: var(--muted); font-size: .76rem; line-height: 1.75; margin: 14px 0 0; }
+
+    .surprise { text-align: center; padding: 48px 24px; border-radius: 26px; }
+    .surprise h2 { margin: 0 0 9px; }
+    .surprise p { color: var(--muted); margin: 0 auto 22px; }
+    .reveal-message { display: none; max-width: 620px; margin: 22px auto 0; padding: 20px; border-radius: 18px; background: rgba(255,192,215,.12); color: #ffe8f1; line-height: 2; animation: reveal .45s ease; }
+    .reveal-message.show { display: block; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer { padding: 24px 0 35px; text-align: center; color: #bc94af; font-size: .8rem; }
+    .toast { position: fixed; z-index: 20; bottom: 23px; right: 50%; transform: translate(50%, 100px); opacity: 0; background: #ffe1eb; color: #4c1835; padding: 11px 18px; border-radius: 999px; box-shadow: var(--shadow); transition: .3s ease; font-size: .86rem; }
+    .toast.show { transform: translate(50%, 0); opacity: 1; }
+    .heart-pop { position: fixed; pointer-events: none; z-index: 30; animation: heart-pop 1.3s ease forwards; color: var(--pink); font-size: 1.6rem; }
+    @keyframes heart-pop { 0% { opacity: 0; transform: translateY(10px) scale(.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px) scale(1.6) rotate(18deg); } }
+
+    @media (max-width: 780px) {
+      .nav { min-height: 61px; }
+      .nav-actions .small-btn { display: none; }
+      .hero { min-height: 570px; padding: 65px 0 45px; }
+      .music-card { grid-template-columns: 92px 1fr; }
+      .album { width: 92px; border-radius: 15px; }
+      .album::after { font-size: 3rem; }
+      .music-actions { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+      .music-actions .file-label { flex: 1; }
+      .file-name { flex: 1; text-align: right; }
+      .love-layout { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-card, .photo-card img { min-height: 220px; }
+    }
+    @media (max-width: 470px) {
+      .container { width: min(100% - 24px, 1100px); }
+      .hero h1 { font-size: 2.5rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .photo-card, .photo-card img { min-height: 260px; }
+      .music-card { gap: 13px; padding: 14px; }
+      .music-meta p { font-size: .83rem; }
+      .section { padding-bottom: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-heart">♥</span><span id="brandName">إلى حبيبتي</span></a>
+      <div class="nav-actions">
+        <button class="small-btn" id="scrollMusic">🎵 شغّل الأغنية</button>
+        <button class="icon-btn" id="themeHeart" aria-label="أرسل قلبًا">♡</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="eyebrow">رسالة صغيرة… من قلب كبير</div>
+        <h1>إلى <span class="script" id="heroName">حبيبتي</span><br />أنتِ أجمل أيامي</h1>
+        <p id="heroIntro">كل لحظة معكِ تشبه أغنية أحب أن أسمعها من جديد… وكل نبضة في قلبي تعرف اسمكِ.</p>
+        <div class="hero-cta">
+          <button class="primary" id="openSurprise">افتحي مفاجأتكِ ♥</button>
+          <a class="secondary" href="#gallery">شاهدي ذكرياتنا</a>
+        </div>
+        <div class="heart-orbit"><div class="big-heart">♥</div></div>
+      </div>
+    </section>
+
+    <section class="section container" id="music">
+      <div class="section-heading">
+        <div><div class="section-kicker">مقطوعتنا الخاصة</div><h2>أغنية «أوعدك»</h2><p>لعايض — أضيفي ملف الأغنية من جهازك لتعمل هنا</p></div>
+      </div>
+      <div class="music-card glass">
+        <div class="album" aria-label="غلاف رومانسي"><small>OUR SONG</small></div>
+        <div class="music-meta">
+          <h3>أوعدك <span style="color:var(--rose)">♥</span></h3>
+          <p>كلما بدأت الأغنية، بدأت معها حكايتنا من جديد.</p>
+          <audio id="audioPlayer" controls preload="metadata"></audio>
+        </div>
+        <div class="music-actions">
+          <label class="file-label">اختاري ملف الأغنية
+            <input id="audioInput" type="file" accept="audio/*" />
+          </label>
+          <span class="file-name" id="audioName">لم تتم إضافة ملف بعد</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="gallery">
+      <div class="section-heading">
+        <div><div class="section-kicker">لحظات لا تُنسى</div><h2>صور حبيبتي</h2><p>أضيفي صوركما، وستظهر فورًا في هذه المساحة.</p></div>
+        <label class="primary" style="display:inline-block; white-space:nowrap; font-size:.86rem; padding:10px 16px;">＋ أضيفي صورًا
+          <input id="imageInput" class="hidden" type="file" accept="image/*" multiple />
+        </label>
+      </div>
+      <div id="galleryGrid" class="gallery-grid">
+        <div class="empty-gallery"><div><span class="empty-icon">📷</span><strong>المكان ينتظر صوركما الجميلة</strong><br />اضغطي «أضيفي صورًا» لاختيار الصور من جهازك.</div></div>
+      </div>
+    </section>
+
+    <section class="section container" id="letter">
+      <div class="love-layout">
+        <article class="letter glass">
+          <div class="section-kicker">من قلبي إلى قلبكِ</div>
+          <h2>كلام لا يكفيه الكلام</h2>
+          <p>يا <span class="inlineName">حبيبتي</span>، وجودكِ في حياتي ليس صدفة عابرة؛ أنتِ الهدوء الذي أبحث عنه، والفرحة التي تأتي دون موعد، والوجه الذي يجعل كل يوم أجمل.</p>
+          <p>أحب تفاصيلكِ الصغيرة قبل الكبيرة، وأحب كيف يصبح العالم أخفّ حين تبتسمين. مهما طال الطريق، أختاركِ كل مرة، وأظل ممتنًا لأن قلبي عرف قلبكِ.</p>
+          <p class="signature">أحبكِ اليوم، وغدًا، وفي كل الأيام القادمة — <span id="fromName">من يحبكِ</span></p>
+        </article>
+        <aside class="settings glass">
+          <h3>خصّصي الرسالة ✨</h3>
+          <div class="field"><label for="nameInput">اسمها</label><input id="nameInput" type="text" placeholder="مثال: سارة" maxlength="28" /></div>
+          <div class="field"><label for="fromInput">اسمك</label><input id="fromInput" type="text" placeholder="مثال: خالد" maxlength="28" /></div>
+          <div class="field"><label for="introInput">الجملة الافتتاحية</label><input id="introInput" type="text" placeholder="اكتب جملة من قلبك" maxlength="100" /></div>
+          <p class="settings-note">التخصيص والصور يبقيان داخل هذه الصفحة أثناء فتحها. لإرسالها، أرسلي ملف <b>index.html</b> مع الصور أو افتحيها على جهازك.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="surprise glass">
+        <div class="section-kicker">لحظة أخيرة</div>
+        <h2>هل تعرفين كم أحبكِ؟</h2>
+        <p>اضغطي الزر… لكن انتبهي، قد تمتلئ الشاشة بالقلوب.</p>
+        <button class="primary" id="revealButton">أعرفيني أكثر ♥</button>
+        <div class="reveal-message" id="revealMessage">أحبكِ بقدر ما في السماء نجوم، وبقدر ما في البحر موج، وبقدر كل لحظة جعلتِ فيها قلبي يبتسم دون أن تشعري.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>صُنعت بحب، لتبقى ذكرى جميلة ♥</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const imageInput = $('#imageInput');
+    const galleryGrid = $('#galleryGrid');
+    const audioInput = $('#audioInput');
+    const audioPlayer = $('#audioPlayer');
+    const audioName = $('#audioName');
+    const toast = $('#toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
