@@ -210,13 +210,13 @@
         <div class="music-meta">
           <h3>أوعدك <span style="color:var(--rose)">♥</span></h3>
           <p>كلما بدأت الأغنية، بدأت معها حكايتنا من جديد.</p>
-          <audio id="audioPlayer" controls="" preload="metadata"></audio>
+          <audio id="audioPlayer" controls="" preload="metadata" src="awadak.mp3"></audio>
         </div>
         <div class="music-actions">
           <label class="file-label">اختاري ملف الأغنية
             <input id="audioInput" type="file" accept="audio/*">
           </label>
-          <span class="file-name" id="audioName">لم تتم إضافة ملف بعد</span>
+          <span class="file-name" id="audioName">أوعدك — عايض</span>
         </div>
       </div>
     </section>
@@ -359,4 +359,4 @@
 
     ['nameInput', 'fromInput', 'introInput'].forEach(id => $( '#' + id).addEventListener('input', updateNames));
     try {
-      const saved = JSON.parse(localStorage.getItem('lovePageSettings') || 'null
+      const saved = JSON.parse(localStorage.getItem('lovePageSettings')
