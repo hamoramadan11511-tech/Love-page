@@ -1,0 +1,80 @@
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function makeHeart(x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      const heart = document.createElement('span');
+      heart.className = 'heart-pop';
+      heart.textContent = ['♥', '♡', '✦'][Math.floor(Math.random() * 3)];
+      heart.style.left = `${x + (Math.random() * 70 - 35)}px`;
+      heart.style.top = `${y + (Math.random() * 30 - 15)}px`;
+      heart.style.fontSize = `${18 + Math.random() * 20}px`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1400);
+    }
+
+    function loveBurst(count = 18) {
+      for (let i = 0; i < count; i++) setTimeout(() => makeHeart(), i * 55);
+    }
+
+    $('#themeHeart').addEventListener('click', (event) => {
+      makeHeart(event.clientX, event.clientY);
+      showToast('قلب من أجلكِ ♥');
+    });
+
+    $('#openSurprise').addEventListener('click', () => {
+      $('#letter').scrollIntoView({ behavior: 'smooth' });
+      loveBurst(14);
+    });
+
+    $('#scrollMusic').addEventListener('click', () => {
+      $('#music').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        if (audioPlayer.src) audioPlayer.play().catch(() => showToast('اضغطي تشغيل لبدء الأغنية 🎵'));
+        else showToast('أضيفي ملف أغنية أولًا من زر «اختاري ملف الأغنية»');
+      }, 650);
+    });
+
+    audioInput.addEventListener('change', () => {
+      const file = audioInput.files[0];
+      if (!file) return;
+      audioPlayer.src = URL.createObjectURL(file);
+      audioName.textContent = file.name;
+      showToast('تمت إضافة الأغنية — استمتعا بوقتكما 🎵');
+    });
+
+    imageInput.addEventListener('change', () => {
+      const files = Array.from(imageInput.files).filter(file => file.type.startsWith('image/'));
+      if (!files.length) return;
+      const empty = galleryGrid.querySelector('.empty-gallery');
+      if (empty) empty.remove();
+      files.forEach((file, index) => {
+        const card = document.createElement('figure');
+        card.className = 'photo-card';
+        const image = document.createElement('img');
+        image.src = URL.createObjectURL(file);
+        image.alt = 'صورة من ذكرياتنا';
+        const caption = document.createElement('figcaption');
+        caption.className = 'photo-caption';
+        caption.innerHTML = `ذكرى جميلة ${galleryGrid.children.length + 1}<small>أجمل ما في أيامي</small>`;
+        card.append(image, caption);
+        galleryGrid.append(card);
+      });
+      showToast(`تمت إضافة ${files.length} ${files.length === 1 ? 'صورة' : 'صور'} ♥`);
+      imageInput.value = '';
+    });
+
+    function updateNames() {
+      const name = $('#nameInput').value.trim() || 'حبيبتي';
+      const from = $('#fromInput').value.trim() || 'من يحبكِ';
+      const intro = $('#introInput').value.trim() || 'كل لحظة معكِ تشبه أغنية أحب أن أسمعها من جديد… وكل نبضة في قلبي تعرف اسمكِ.';
+      $('#brandName').textContent = `إلى ${name}`;
+      $('#heroName').textContent = name;
+      $('#heroIntro').textContent = intro;
+      $('#fromName').textContent = from;
+      document.querySelectorAll('.inlineName').forEach(el => el.textContent = name);
+      try { localStorage.setItem('lovePageSettings', JSON.stringify({ name, from, intro })); } catch (_) {}
+    }
+
+    ['nameInput', 'fromInput', 'introInput'].forEach(id => $( '#' + id).addEventListener('input', updateNames));
+    try {
+      const saved = JSON.parse(localStorage.getIt
