@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#220f2d" />
+<html lang="ar" dir="rtl"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#220f2d">
   <title>إلى حبيبتي — رسالة حب</title>
   <style>
     :root {
@@ -193,7 +191,7 @@
     <section class="hero container">
       <div class="hero-content">
         <div class="eyebrow">رسالة صغيرة… من قلب كبير</div>
-        <h1>إلى <span class="script" id="heroName">حبيبتي</span><br />أنتِ أجمل أيامي</h1>
+        <h1>إلى <span class="script" id="heroName">حبيبتي</span><br>أنتِ أجمل أيامي</h1>
         <p id="heroIntro">كل لحظة معكِ تشبه أغنية أحب أن أسمعها من جديد… وكل نبضة في قلبي تعرف اسمكِ.</p>
         <div class="hero-cta">
           <button class="primary" id="openSurprise">افتحي مفاجأتكِ ♥</button>
@@ -212,11 +210,11 @@
         <div class="music-meta">
           <h3>أوعدك <span style="color:var(--rose)">♥</span></h3>
           <p>كلما بدأت الأغنية، بدأت معها حكايتنا من جديد.</p>
-          <audio id="audioPlayer" controls preload="metadata"></audio>
+          <audio id="audioPlayer" controls="" preload="metadata"></audio>
         </div>
         <div class="music-actions">
           <label class="file-label">اختاري ملف الأغنية
-            <input id="audioInput" type="file" accept="audio/*" />
+            <input id="audioInput" type="file" accept="audio/*">
           </label>
           <span class="file-name" id="audioName">لم تتم إضافة ملف بعد</span>
         </div>
@@ -227,11 +225,11 @@
       <div class="section-heading">
         <div><div class="section-kicker">لحظات لا تُنسى</div><h2>صور حبيبتي</h2><p>أضيفي صوركما، وستظهر فورًا في هذه المساحة.</p></div>
         <label class="primary" style="display:inline-block; white-space:nowrap; font-size:.86rem; padding:10px 16px;">＋ أضيفي صورًا
-          <input id="imageInput" class="hidden" type="file" accept="image/*" multiple />
+          <input id="imageInput" class="hidden" type="file" accept="image/*" multiple="">
         </label>
       </div>
       <div id="galleryGrid" class="gallery-grid">
-        <div class="empty-gallery"><div><span class="empty-icon">📷</span><strong>المكان ينتظر صوركما الجميلة</strong><br />اضغطي «أضيفي صورًا» لاختيار الصور من جهازك.</div></div>
+        <div class="empty-gallery"><div><span class="empty-icon">📷</span><strong>المكان ينتظر صوركما الجميلة</strong><br>اضغطي «أضيفي صورًا» لاختيار الصور من جهازك.</div></div>
       </div>
     </section>
 
@@ -246,9 +244,9 @@
         </article>
         <aside class="settings glass">
           <h3>خصّصي الرسالة ✨</h3>
-          <div class="field"><label for="nameInput">اسمها</label><input id="nameInput" type="text" placeholder="مثال: سارة" maxlength="28" /></div>
-          <div class="field"><label for="fromInput">اسمك</label><input id="fromInput" type="text" placeholder="مثال: خالد" maxlength="28" /></div>
-          <div class="field"><label for="introInput">الجملة الافتتاحية</label><input id="introInput" type="text" placeholder="اكتب جملة من قلبك" maxlength="100" /></div>
+          <div class="field"><label for="nameInput">اسمها</label><input id="nameInput" type="text" placeholder="مثال: سارة" maxlength="28"></div>
+          <div class="field"><label for="fromInput">اسمك</label><input id="fromInput" type="text" placeholder="مثال: خالد" maxlength="28"></div>
+          <div class="field"><label for="introInput">الجملة الافتتاحية</label><input id="introInput" type="text" placeholder="اكتب جملة من قلبك" maxlength="100"></div>
           <p class="settings-note">التخصيص والصور يبقيان داخل هذه الصفحة أثناء فتحها. لإرسالها، أرسلي ملف <b>index.html</b> مع الصور أو افتحيها على جهازك.</p>
         </aside>
       </div>
@@ -361,4 +359,4 @@
 
     ['nameInput', 'fromInput', 'introInput'].forEach(id => $( '#' + id).addEventListener('input', updateNames));
     try {
-      const saved = JSON.parse(localStorage.getIt
+      const saved = JSON.parse(localStorage.getItem('lovePageSettings') || 'null
